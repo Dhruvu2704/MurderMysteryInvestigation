@@ -1,39 +1,130 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#171312"><title>Case 071 | The Farewell Dinner</title>
-<style>
-:root{--bg:#171312;--panel:#241d1a;--paper:#f1e5ca;--muted:#c7b9a1;--red:#923d43;--gold:#c49a5a;--line:#554238;--green:#66845d}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 75% 0%,#39271f 0,#171312 45%);color:var(--paper);font-family:Arial,sans-serif;line-height:1.5}button,select{font:inherit}.top{display:flex;justify-content:space-between;align-items:center;padding:16px max(5vw,20px);border-bottom:1px solid #554238;background:#171312cc;position:sticky;top:0;z-index:5}.brand{font-family:Georgia,serif;letter-spacing:3px;color:var(--gold);font-weight:bold}.progress{font-size:13px;color:var(--muted)}main{max-width:1100px;margin:auto;padding:32px 22px 70px}.screen{display:none}.screen.active{display:block}.hero{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;min-height:65vh}.hero img{width:100%;border-radius:12px;border:1px solid var(--line);box-shadow:0 20px 50px #0008}.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px;font-weight:bold}.title{font:clamp(42px,7vw,76px)/.98 Georgia,serif;margin:14px 0}.subtitle{color:var(--muted);font-size:18px}.paper{background:var(--paper);color:#2a211c;border-radius:12px;padding:24px}.paper p{margin:6px 0}.btn{border:0;border-radius:7px;background:var(--red);color:white;padding:13px 20px;font-weight:bold;cursor:pointer}.btn:hover{filter:brightness(1.15)}.btn.secondary{background:#594337}.btn:disabled{opacity:.4;cursor:not-allowed}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.section-title{font:36px Georgia,serif;margin:5px 0 8px}.lead{color:var(--muted);margin-top:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:22px 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:11px;overflow:hidden}.card img{width:100%;height:230px;object-fit:cover;display:block}.card .inside{padding:15px}.card h3{font:23px Georgia,serif;margin:0 0 5px}.small{font-size:14px;color:var(--muted)}.tag{display:inline-block;background:#48332d;color:#f3d8aa;border-radius:20px;padding:4px 10px;font-size:12px;margin:5px 4px 0 0}.room-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.room-tabs button{background:#392a24;color:var(--paper);border:1px solid var(--line);padding:9px 14px;border-radius:7px;cursor:pointer}.room-tabs button.active{background:var(--gold);color:#211914}.room-view{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}.room-view>img{width:100%;height:390px;object-fit:cover;border-radius:11px;border:1px solid var(--line)}.clue{display:grid;grid-template-columns:88px 1fr;gap:12px;align-items:center;padding:10px;border-bottom:1px solid var(--line)}.clue img{width:88px;height:78px;object-fit:cover;border-radius:7px}.clue h4{margin:0;font-size:16px}.clue p{margin:3px 0;color:var(--muted);font-size:13px}.clue button{margin-top:5px;padding:7px 10px;font-size:12px}.clue.done{background:#31402d55}.suspect-mini{display:flex;gap:12px;align-items:center;margin:12px 0;padding:12px;background:#332720;border-radius:9px}.suspect-mini img{width:65px;height:75px;object-fit:cover;border-radius:6px}.result{padding:25px;border-radius:12px;background:var(--paper);color:#261d18;margin-top:20px}.result h2{font:34px Georgia,serif;margin:0}.hidden{display:none!important}.notice{padding:12px 15px;background:#3a2b23;border-left:4px solid var(--gold);border-radius:5px;color:var(--muted);margin:14px 0}select{background:#f1e5ca;color:#241b16;padding:12px;border:0;border-radius:7px;width:100%;margin:7px 0 14px}.field{max-width:480px}.footer{text-align:center;color:#8e7e6d;font-size:12px;padding:24px;border-top:1px solid var(--line)}@media(max-width:720px){.hero,.room-view{grid-template-columns:1fr}.hero{padding-top:25px}.hero img{max-height:300px;object-fit:cover}.room-view>img{height:260px}.top{padding:13px 16px}.title{font-size:48px}}
-</style></head>
-<body><header class="top"><div class="brand">CASE FILE 071</div><div class="progress" id="progress">A SIMPLE MURDER MYSTERY</div></header>
-<main>
-<section class="screen active" id="home"><div class="hero"><div><div class="eyebrow">A MURDER MYSTERY GAME</div><h1 class="title">The Farewell<br>Dinner</h1><p class="subtitle">One dinner. Four suspects. One killer.</p><p>Arthur Whitmore was found dead after a family dinner. Look around, find clues and work out who did it.</p><div class="actions"><button class="btn" onclick="go('story')">Start Game</button></div></div><img src="assets/images/dinner-scene.svg" alt="The dinner table where Arthur was found"></div></section>
-<section class="screen" id="story"><div class="eyebrow">FIRST, THE STORY</div><h2 class="section-title">What happened?</h2><div class="room-view"><img src="assets/rooms/dining.jpg" alt="The dining room"><div class="paper"><h2 style="font-family:Georgia;margin-top:0">The Farewell Dinner</h2><p>Arthur Whitmore invited four people to dinner. He planned to reveal an important secret that night.</p><p>But before he could speak, Arthur drank from his glass and collapsed.</p><p><b>Someone in the house killed him.</b></p><p>Your job is to look for clues and find the killer.</p><div class="actions"><button class="btn" onclick="go('suspects')">Meet the Suspects</button></div></div></div></section>
-<section class="screen" id="suspects"><div class="eyebrow">WHO WAS AT DINNER?</div><h2 class="section-title">Meet the suspects</h2><p class="lead">Look at each person. Tap “Know more” to read what they say.</p><div class="grid" id="suspectGrid"></div><div class="actions"><button class="btn" onclick="go('rooms')">Explore the House</button></div></section>
-<section class="screen" id="rooms"><div class="eyebrow">LOOK FOR CLUES</div><h2 class="section-title">Explore the house</h2><p class="lead">Choose a room. Look at the picture and tap each clue to collect it.</p><div class="room-tabs" id="roomTabs"></div><div class="room-view"><img id="roomImage" src="" alt="Room"><div class="card"><div class="inside"><h3 id="roomName"></h3><p class="small" id="roomDesc"></p><div id="clueList"></div></div></div></div><div class="notice" id="clueCount">Clues found: 0</div><div class="actions"><button class="btn secondary" onclick="go('suspects')">Back to Suspects</button><button class="btn" onclick="go('guess')">Make Your Guess</button></div></section>
-<section class="screen" id="guess"><div class="eyebrow">YOUR TURN</div><h2 class="section-title">Who killed Arthur?</h2><p class="lead">Think about the clues you found. Choose the person and what they used.</p><div class="paper field"><label><b>Who is the killer?</b></label><select id="killer"><option value="">Choose a suspect</option><option value="evelyn">Evelyn Whitmore</option><option value="clara">Clara Whitmore</option><option value="margaret">Margaret Bell</option><option value="julian">Julian Cross</option></select><label><b>How did they kill Arthur?</b></label><select id="weapon"><option value="">Choose an answer</option><option value="poisoned-goblet">Poison in his drink</option><option value="knife">A knife</option><option value="fall">A fall</option></select><label><b>Why did they do it?</b></label><select id="motive"><option value="">Choose a reason</option><option value="fraud">To hide stolen company money</option><option value="inheritance">For the inheritance</option><option value="revenge">For revenge</option></select><button class="btn" onclick="checkAnswer()">Submit Answer</button></div><div id="result" class="result hidden"></div><div class="actions"><button class="btn secondary" onclick="go('rooms')">Go Back to Clues</button><button class="btn" onclick="restart()">Play Again</button></div></section>
-</main><footer class="footer">CASE 071 · THE FAREWELL DINNER</footer>
-<script>
-const suspects=[
-{id:'evelyn',name:'Evelyn Whitmore',role:'Arthur’s wife',image:'assets/characters/evelyn.jpg',short:'She was upset about Arthur changing his will.',more:'Evelyn says she was on a phone call in the conservatory. She admits that her marriage to Arthur was not happy.'},
-{id:'clara',name:'Clara Whitmore',role:'Arthur’s daughter',image:'assets/characters/clara.jpg',short:'She argued with Arthur before dinner.',more:'Clara says she was talking to a guest in the hallway. She was angry because Arthur refused to support her new studio.'},
-{id:'margaret',name:'Margaret Bell',role:'Family solicitor',image:'assets/characters/margaret.jpg',short:'She knew about Arthur’s money records.',more:'Margaret says she was in the study. She had found problems in the company accounts and kept a copy of the records.'},
-{id:'julian',name:'Julian Cross',role:'Arthur’s business partner',image:'assets/characters/julian.jpg',short:'He says he was in the kitchen.',more:'Julian says he never touched Arthur’s drink. Arthur had discovered missing company money that Julian was hiding.'}
-];
-const rooms=[
-{id:'dining',name:'Dining Room',image:'assets/rooms/dining.jpg',desc:'Arthur was found here. Look near his chair and the fireplace.',clues:[['broken-glass','Broken glass','assets/evidence/broken-glass.jpg','A strange dark stain was found on the glass. It may be from the poison.'],['torn-letter','Burned letter','assets/evidence/torn-letter.jpg','The letter says the missing money leads to J.C. Those are Julian Cross’s initials.'],['fingerprint','Fingerprint on the bottle','assets/evidence/fingerprint.jpg','The fingerprint belongs to Julian. He said he never touched the bottle.']]},
-{id:'kitchen',name:'Kitchen',image:'assets/rooms/kitchen.jpg',desc:'The food and drinks were prepared here. Check the cupboard and service record.',clues:[['herbal-vial','Small empty bottle','assets/evidence/herbal-vial.jpg','A strange liquid in this bottle matches the stain on the broken glass.'],['kitchen-ledger','Kitchen time record','assets/evidence/service-record.jpg','The record shows Julian went back to the dining room at 8:12. He said he stayed in the kitchen.']]},
-{id:'hallway',name:'Hallway',image:'assets/rooms/hallway.jpg',desc:'People used this hall to move between rooms.',clues:[['shoe-mark','Shoe mark','assets/evidence/shoe-mark.jpg','The shoe mark matches Julian’s shoes.'],['cctv-sequence','Camera record','assets/rooms/hallway.jpg','The camera shows Julian near the bottle at 8:12.']]},
-{id:'study',name:'Study',image:'assets/rooms/study.jpg',desc:'Arthur kept his business papers here.',clues:[['audit-copy','Company money records','assets/evidence/company-ledger.jpg','The records show money was moved using Julian’s account. Arthur planned to expose him.']]}
-];
-let found=new Set(),roomIndex=0;
-function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');const labels={home:'WELCOME',story:'THE STORY',suspects:'THE SUSPECTS',rooms:'EXPLORE & COLLECT CLUES',guess:'SOLVE THE CASE'};document.getElementById('progress').textContent=labels[id]||'';window.scrollTo(0,0);if(id==='rooms')renderRoom();}
-function renderSuspects(){document.getElementById('suspectGrid').innerHTML=suspects.map(s=>`<article class="card"><img src="${s.image}" alt="Illustration of ${s.name}"><div class="inside"><h3>${s.name}</h3><span class="tag">${s.role}</span><p class="small">${s.short}</p><button class="btn secondary" onclick="showSuspect('${s.id}')">Know more</button><p class="small hidden" id="more-${s.id}">${s.more}</p></div></article>`).join('');}
-function showSuspect(id){const p=document.getElementById('more-'+id);p.classList.toggle('hidden');}
-function renderRoom(){document.getElementById('roomTabs').innerHTML=rooms.map((r,i)=>`<button class="${i===roomIndex?'active':''}" onclick="roomIndex=${i};renderRoom()">${r.name}</button>`).join('');const r=rooms[roomIndex];document.getElementById('roomImage').src=r.image;document.getElementById('roomName').textContent=r.name;document.getElementById('roomDesc').textContent=r.desc;document.getElementById('clueList').innerHTML=r.clues.map(c=>`<div class="clue ${found.has(c[0])?'done':''}"><img src="${c[2]}" alt="${c[1]}"><div><h4>${c[1]}</h4><p>${found.has(c[0])?'You found this clue!':'Tap to look closer.'}</p><button class="btn ${found.has(c[0])?'secondary':''}" onclick="collect('${c[0]}')">${found.has(c[0])?'View clue':'Find clue'}</button></div></div>`).join('');document.getElementById('clueCount').textContent=`Clues found: ${found.size} of 8`;}
-function collect(id){const c=rooms.flatMap(r=>r.clues).find(x=>x[0]===id);if(!c)return;found.add(id);renderRoom();alert(c[1]+'\n\n'+c[3]);}
-function checkAnswer(){const killer=document.getElementById('killer').value,weapon=document.getElementById('weapon').value,motive=document.getElementById('motive').value;const out=document.getElementById('result');out.classList.remove('hidden');if(!killer||!weapon||!motive){out.innerHTML='<h2>Choose all three answers</h2><p>Please select the killer, how they did it and why.</p>';return;}if(killer==='julian'&&weapon==='poisoned-goblet'&&motive==='fraud'){out.innerHTML='<h2>Case Solved!</h2><p><b>Julian Cross killed Arthur.</b> He put poison in Arthur’s drink to hide the money he had stolen from the company.</p><p>The fingerprint, empty bottle, time record and company ledger all point to Julian.</p><p>You solved the mystery. Well done, detective!</p>';}else{out.innerHTML='<h2>Not quite!</h2><p>Your answer does not match all the clues. Go back, look at the pictures again and try once more.</p>';}}
-function restart(){found.clear();roomIndex=0;document.getElementById('killer').value='';document.getElementById('weapon').value='';document.getElementById('motive').value='';document.getElementById('result').classList.add('hidden');go('home');}
-renderSuspects();
-</script></body></html>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#171312">
+    <title>Case 071 | The Farewell Dinner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="top">
+        <div class="brand">CASE FILE 071</div>
+        <div class="progress" id="progress">A SIMPLE MURDER MYSTERY</div>
+    </header>
+
+    <main>
+        <section class="screen active" id="home">
+            <div class="hero">
+                <div>
+                    <div class="eyebrow">A MURDER MYSTERY GAME</div>
+                    <h1 class="title">The Farewell<br>Dinner</h1>
+                    <p class="subtitle">One dinner. Four suspects. One killer.</p>
+                    <p>Arthur Whitmore was found dead after a family dinner. Look around, find clues and work out who did it.</p>
+                    <div class="actions">
+                        <button class="btn" onclick="go('story')">Start Game</button>
+                    </div>
+                </div>
+                <img src="assets/images/dinner-scene.svg" alt="The dinner table where Arthur was found">
+            </div>
+        </section>
+
+        <section class="screen" id="story">
+            <div class="eyebrow">FIRST, THE STORY</div>
+            <h2 class="section-title">What happened?</h2>
+            <div class="room-view">
+                <img src="assets/rooms/dining.jpg" alt="The dining room">
+                <div class="paper">
+                    <h2 style="font-family: Georgia; margin-top: 0;">The Farewell Dinner</h2>
+                    <p>Arthur Whitmore invited four people to dinner. He planned to reveal an important secret that night.</p>
+                    <p>But before he could speak, Arthur drank from his glass and collapsed.</p>
+                    <p><b>Someone in the house killed him.</b></p>
+                    <p>Your job is to look for clues and find the killer.</p>
+                    <div class="actions">
+                        <button class="btn" onclick="go('suspects')">Meet the Suspects</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="screen" id="suspects">
+            <div class="eyebrow">WHO WAS AT DINNER?</div>
+            <h2 class="section-title">Meet the suspects</h2>
+            <p class="lead">Look at each person. Tap "Know more" to read what they say.</p>
+            <div class="grid" id="suspectGrid"></div>
+            <div class="actions">
+                <button class="btn" onclick="go('rooms')">Explore the House</button>
+            </div>
+        </section>
+
+        <section class="screen" id="rooms">
+            <div class="eyebrow">LOOK FOR CLUES</div>
+            <h2 class="section-title">Explore the house</h2>
+            <p class="lead">Choose a room. Look at the picture and tap each clue to collect it.</p>
+            <div class="room-tabs" id="roomTabs"></div>
+            <div class="room-view">
+                <img id="roomImage" src="" alt="Room">
+                <div class="card">
+                    <div class="inside">
+                        <h3 id="roomName"></h3>
+                        <p class="small" id="roomDesc"></p>
+                        <div id="clueList"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="notice" id="clueCount">Clues found: 0</div>
+            <div class="actions">
+                <button class="btn secondary" onclick="go('suspects')">Back to Suspects</button>
+                <button class="btn" onclick="go('guess')">Make Your Guess</button>
+            </div>
+        </section>
+
+        <section class="screen" id="guess">
+            <div class="eyebrow">YOUR TURN</div>
+            <h2 class="section-title">Who killed Arthur?</h2>
+            <p class="lead">Think about the clues you found. Choose the person and what they used.</p>
+            <div class="paper field">
+                <label><b>Who is the killer?</b></label>
+                <select id="killer">
+                    <option value="">Choose a suspect</option>
+                    <option value="evelyn">Evelyn Whitmore</option>
+                    <option value="clara">Clara Whitmore</option>
+                    <option value="margaret">Margaret Bell</option>
+                    <option value="julian">Julian Cross</option>
+                </select>
+
+                <label><b>How did they kill Arthur?</b></label>
+                <select id="weapon">
+                    <option value="">Choose an answer</option>
+                    <option value="poisoned-goblet">Poison in his drink</option>
+                    <option value="knife">A knife</option>
+                    <option value="fall">A fall</option>
+                </select>
+
+                <label><b>Why did they do it?</b></label>
+                <select id="motive">
+                    <option value="">Choose a reason</option>
+                    <option value="fraud">To hide stolen company money</option>
+                    <option value="inheritance">For the inheritance</option>
+                    <option value="revenge">For revenge</option>
+                </select>
+
+                <button class="btn" onclick="checkAnswer()">Submit Answer</button>
+            </div>
+
+            <div id="result" class="result hidden"></div>
+
+            <div class="actions">
+                <button class="btn secondary" onclick="go('rooms')">Go Back to Clues</button>
+                <button class="btn" onclick="restart()">Play Again</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">CASE 071 · THE FAREWELL DINNER</footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
